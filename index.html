@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>सूर्यपुत्र ग्राम विकास पोर्टल</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sun: #E8691A;
+    --sun-light: #F4A261;
+    --earth: #5C3D1E;
+    --soil: #8B5E3C;
+    --leaf: #2D6A4F;
+    --leaf-light: #40916C;
+    --sky: #1B4F72;
+    --sky-light: #2E86C1;
+    --cream: #FDF6EC;
+    --sand: #F0E6D3;
+    --gold: #D4A017;
+    --white: #FFFFFF;
+    --text-dark: #1A1008;
+    --text-mid: #5C3D1E;
+    --text-muted: #8B7355;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(253,246,236,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(92,61,30,0.12);
+    padding: 0 5vw;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo .sun-icon {
+    width: 36px; height: 36px;
+    background: var(--sun);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    box-shadow: 0 0 0 4px rgba(232,105,26,0.15);
+  }
+  .nav-logo .sun-icon::before {
+    content: '☀';
+    font-size: 18px;
+    color: white;
+    line-height: 1;
+  }
+  .nav-logo span {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--earth);
+    letter-spacing: 0.3px;
+  }
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px; font-weight: 500;
+    color: var(--text-mid);
+    text-decoration: none;
+    letter-spacing: 0.4px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--sun); }
+  .nav-cta {
+    background: var(--sun);
+    color: white;
+    border: none;
+    padding: 9px 20px;
+    border-radius: 100px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: #C85A10; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding: 100px 5vw 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(232,105,26,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 12px; font-weight: 600;
+    color: var(--sun);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 32px; height: 2px;
+    background: var(--sun);
+    border-radius: 2px;
+  }
+  .hero h1 {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: clamp(40px, 5vw, 68px);
+    line-height: 1.15;
+    color: var(--earth);
+    margin-bottom: 12px;
+  }
+  .hero h1 span { color: var(--sun); }
+  .hero-sub {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 20px;
+    color: var(--soil);
+    margin-bottom: 28px;
+    line-height: 1.6;
+    font-style: italic;
+  }
+  .hero-desc {
+    font-size: 15px; line-height: 1.8;
+    color: var(--text-muted);
+    max-width: 460px;
+    margin-bottom: 40px;
+  }
+  .hero-actions {
+    display: flex; gap: 16px; align-items: center;
+  }
+  .btn-primary {
+    background: var(--sun);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 100px;
+    font-size: 15px; font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: #C85A10; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,105,26,0.28); }
+  .btn-secondary {
+    color: var(--earth);
+    font-size: 15px; font-weight: 500;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px;
+    border-bottom: 2px solid var(--earth);
+    padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+  .btn-secondary:hover { color: var(--sun); border-color: var(--sun); }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    display: flex; flex-direction: column; align-items: center;
+    position: relative;
+  }
+  .hero-card {
+    background: white;
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 24px 64px rgba(92,61,30,0.14);
+    width: 100%;
+    max-width: 380px;
+    position: relative;
+  }
+  .profile-ring {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--sun), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 40px;
+    box-shadow: 0 4px 20px rgba(232,105,26,0.3);
+  }
+  .hero-card h3 {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 22px; text-align: center;
+    color: var(--earth);
+    margin-bottom: 4px;
+  }
+  .hero-card p {
+    font-size: 13px; color: var(--text-muted);
+    text-align: center; margin-bottom: 24px;
+  }
+  .stat-row {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px; margin-bottom: 20px;
+  }
+  .stat-item {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .stat-item .num {
+    font-size: 20px; font-weight: 700;
+    color: var(--sun);
+    display: block;
+  }
+  .stat-item .lbl {
+    font-size: 10px; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.5px;
+    font-weight: 500;
+  }
+  .badge-row {
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 11px; font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 100px;
+    letter-spacing: 0.3px;
+  }
+  .badge-green { background: rgba(45,106,79,0.12); color: var(--leaf); }
+  .badge-blue { background: rgba(27,79,114,0.12); color: var(--sky); }
+  .badge-sun { background: rgba(232,105,26,0.12); color: var(--sun); }
+
+  .float-card {
+    position: absolute;
+    background: white;
+    border-radius: 16px;
+    padding: 14px 18px;
+    box-shadow: 0 12px 32px rgba(92,61,30,0.12);
+    display: flex; align-items: center; gap: 12px;
+    font-size: 13px;
+  }
+  .float-card .icon { font-size: 24px; }
+  .float-card strong { display: block; font-weight: 600; color: var(--earth); font-size: 14px; }
+  .float-card span { color: var(--text-muted); font-size: 12px; }
+  .fc-1 { top: -20px; right: -30px; animation: floatY 3s ease-in-out infinite; }
+  .fc-2 { bottom: -20px; left: -30px; animation: floatY 3s ease-in-out 1.5s infinite; }
+
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* STATS BAND */
+  .stats-band {
+    background: var(--earth);
+    padding: 40px 5vw;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  .band-stat {
+    text-align: center;
+    padding: 20px;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .band-stat:last-child { border-right: none; }
+  .band-stat .big {
+    font-size: 40px; font-weight: 700;
+    color: var(--sun-light);
+    display: block; line-height: 1;
+    margin-bottom: 6px;
+  }
+  .band-stat .desc {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 14px; color: rgba(255,255,255,0.65);
+  }
+
+  /* SECTION COMMONS */
+  section { padding: 100px 5vw; }
+  .section-eyebrow {
+    font-size: 11px; font-weight: 600;
+    color: var(--sun);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: clamp(28px, 3.5vw, 44px);
+    color: var(--earth);
+    margin-bottom: 16px;
+    line-height: 1.25;
+  }
+  .section-desc {
+    font-size: 16px; line-height: 1.8;
+    color: var(--text-muted);
+    max-width: 560px;
+  }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    margin-top: 60px;
+  }
+  .service-card {
+    background: white;
+    border-radius: 20px;
+    padding: 32px 28px;
+    border: 1px solid rgba(92,61,30,0.06);
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--sun);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(92,61,30,0.12); }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    margin-bottom: 20px;
+  }
+  .ic-green { background: rgba(45,106,79,0.1); }
+  .ic-blue { background: rgba(27,79,114,0.1); }
+  .ic-sun { background: rgba(232,105,26,0.1); }
+  .ic-gold { background: rgba(212,160,23,0.1); }
+  .service-card h4 {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 18px; color: var(--earth);
+    margin-bottom: 10px;
+  }
+  .service-card p {
+    font-size: 14px; line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  /* INITIATIVES */
+  .initiatives {
+    background: var(--sand);
+  }
+  .init-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 60px;
+  }
+  .init-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(92,61,30,0.08);
+    transition: transform 0.25s;
+  }
+  .init-card:hover { transform: translateY(-4px); }
+  .init-img {
+    height: 160px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 64px;
+    position: relative;
+  }
+  .bg-leaf { background: linear-gradient(135deg, #D8F3DC, #B7E4C7); }
+  .bg-sky { background: linear-gradient(135deg, #D0E8F5, #A9D4EC); }
+  .bg-sun { background: linear-gradient(135deg, #FDE8D0, #FAC49A); }
+  .bg-gold { background: linear-gradient(135deg, #FFF0C4, #FAD97E); }
+  .init-body { padding: 24px; }
+  .init-body h4 {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 18px; color: var(--earth);
+    margin-bottom: 8px;
+  }
+  .init-body p {
+    font-size: 14px; line-height: 1.7;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+  .progress-bar {
+    height: 6px;
+    background: var(--sand);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 10px;
+    background: var(--leaf-light);
+    transition: width 1s ease;
+  }
+  .progress-label {
+    font-size: 12px; font-weight: 600;
+    color: var(--leaf);
+    display: flex; justify-content: space-between;
+  }
+
+  /* LEADER */
+  .leader-section {
+    background: var(--earth);
+    color: white;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .leader-visual {
+    display: flex; justify-content: center; align-items: center;
+  }
+  .leader-portrait {
+    width: 280px; height: 280px;
+    border-radius: 32px;
+    background: linear-gradient(145deg, rgba(232,105,26,0.3), rgba(212,160,23,0.2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 110px;
+    border: 2px solid rgba(255,255,255,0.15);
+    position: relative;
+  }
+  .leader-portrait::before {
+    content: '';
+    position: absolute;
+    inset: -12px;
+    border-radius: 40px;
+    border: 1px dashed rgba(255,255,255,0.15);
+  }
+  .leader-content .section-eyebrow { color: var(--sun-light); }
+  .leader-content .section-title { color: white; }
+  .leader-content .section-desc { color: rgba(255,255,255,0.65); max-width: none; }
+  .quote-block {
+    margin: 28px 0;
+    padding: 20px 24px;
+    border-left: 3px solid var(--sun);
+    background: rgba(255,255,255,0.05);
+    border-radius: 0 12px 12px 0;
+  }
+  .quote-block p {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 18px;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.7;
+    font-style: italic;
+  }
+  .leader-tags {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px;
+  }
+  .leader-tag {
+    font-size: 12px; font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.8);
+    letter-spacing: 0.3px;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials { background: white; }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+  .testi-card {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 28px;
+    border: 1px solid rgba(92,61,30,0.06);
+    position: relative;
+  }
+  .testi-quote {
+    font-size: 48px;
+    color: var(--sun);
+    line-height: 1;
+    font-family: Georgia, serif;
+    margin-bottom: 12px;
+  }
+  .testi-text {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 15px; line-height: 1.8;
+    color: var(--text-mid);
+    margin-bottom: 20px;
+  }
+  .testi-author {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .author-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    background: var(--sand);
+  }
+  .author-name { font-weight: 600; font-size: 14px; color: var(--earth); }
+  .author-place { font-size: 12px; color: var(--text-muted); }
+
+  /* REGISTER */
+  .register-section {
+    background: linear-gradient(135deg, var(--sun) 0%, #C85A10 100%);
+    text-align: center;
+    padding: 100px 5vw;
+  }
+  .register-section h2 {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    color: white;
+    margin-bottom: 16px;
+  }
+  .register-section p {
+    font-size: 17px;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 40px;
+    max-width: 500px;
+    margin-left: auto; margin-right: auto;
+    line-height: 1.7;
+  }
+  .register-form {
+    display: flex; gap: 12px;
+    max-width: 440px;
+    margin: 0 auto 20px;
+  }
+  .register-form input {
+    flex: 1;
+    padding: 14px 20px;
+    border-radius: 100px;
+    border: none;
+    font-size: 15px;
+    background: white;
+    outline: none;
+    color: var(--text-dark);
+  }
+  .register-form input::placeholder { color: #aaa; }
+  .btn-white {
+    background: white;
+    color: var(--sun);
+    padding: 14px 24px;
+    border-radius: 100px;
+    font-size: 15px; font-weight: 700;
+    border: none; cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .btn-white:hover { background: var(--cream); transform: translateY(-1px); }
+  .register-note {
+    font-size: 13px; color: rgba(255,255,255,0.65);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--text-dark);
+    padding: 60px 5vw 40px;
+    color: rgba(255,255,255,0.6);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+  .footer-brand .nav-logo { margin-bottom: 16px; }
+  .footer-brand .nav-logo span { color: rgba(255,255,255,0.85); }
+  .footer-brand p {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 14px; line-height: 1.8;
+    color: rgba(255,255,255,0.45);
+  }
+  .footer-col h5 {
+    font-size: 12px; font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 12px; }
+  .footer-col a {
+    font-size: 14px; color: rgba(255,255,255,0.45);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--sun-light); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px;
+    display: flex; justify-content: space-between;
+    font-size: 13px;
+  }
+
+  /* SCROLL ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* MOBILE NAV TOGGLE */
+  .hamburger { display: none; background: none; border: none; cursor: pointer; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 90px; }
+    .hero-visual { display: none; }
+    .stats-band { grid-template-columns: repeat(2,1fr); }
+    .init-grid { grid-template-columns: 1fr; }
+    .leader-section { grid-template-columns: 1fr; }
+    .leader-visual { display: none; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .hamburger { display: block; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="sun-icon"></div>
+    <span>सूर्यपुत्र पोर्टल</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">सेवाएं</a></li>
+    <li><a href="#initiatives">पहल</a></li>
+    <li><a href="#leader">नेतृत्व</a></li>
+    <li><a href="#testimonials">आवाज़ें</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.querySelector('.register-section').scrollIntoView({behavior:'smooth'})">पंजीकरण करें</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content reveal">
+    <div class="hero-eyebrow">ग्राम विकास का नया अध्याय</div>
+    <h1>हर गाँव में<br><span>सूर्योदय</span> होगा</h1>
+    <p class="hero-sub">शिक्षा · किसान · स्वास्थ्य · डिजिटल पहचान</p>
+    <p class="hero-desc">सूर्यपुत्र ग्राम विकास पोर्टल — जहाँ ग्रामीण भारत की आवाज़ को एक नई पहचान मिलती है। सरकारी योजनाओं, डिजिटल सेवाओं और सामुदायिक नेतृत्व को एक छत के नीचे लाएं।</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#services">सेवाएं देखें →</a>
+      <a class="btn-secondary" href="#leader">हमारे बारे में जानें</a>
+    </div>
+  </div>
+  <div class="hero-visual reveal">
+    <div class="float-card fc-1">
+      <div class="icon">🌾</div>
+      <div>
+        <strong>फसल बीमा</strong>
+        <span>Claim approved!</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="profile-ring">👨‍🌾</div>
+      <h3>विकास अंबेसडर</h3>
+      <p>ग्राम विकास प्रतिनिधि · राजस्थान</p>
+      <div class="stat-row">
+        <div class="stat-item">
+          <span class="num">4.8k</span>
+          <span class="lbl">किसान</span>
+        </div>
+        <div class="stat-item">
+          <span class="num">92%</span>
+          <span class="lbl">संतुष्टि</span>
+        </div>
+        <div class="stat-item">
+          <span class="num">120+</span>
+          <span class="lbl">गाँव</span>
+        </div>
+      </div>
+      <div class="badge-row">
+        <span class="badge badge-green">🌿 कृषि</span>
+        <span class="badge badge-blue">📚 शिक्षा</span>
+        <span class="badge badge-sun">☀ डिजिटल</span>
+      </div>
+    </div>
+    <div class="float-card fc-2">
+      <div class="icon">📱</div>
+      <div>
+        <strong>Digital ID Ready</strong>
+        <span>3 new registrations</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="band-stat reveal">
+    <span class="big" data-target="2400">0</span>
+    <span class="desc">पंजीकृत किसान</span>
+  </div>
+  <div class="band-stat reveal">
+    <span class="big" data-target="85">0</span>
+    <span class="desc">सक्रिय गाँव</span>
+  </div>
+  <div class="band-stat reveal">
+    <span class="big" data-target="12">0</span>
+    <span class="desc">सरकारी योजनाएं</span>
+  </div>
+  <div class="band-stat reveal">
+    <span class="big" data-target="98">0</span>
+    <span class="desc">% डिजिटल प्रक्रिया</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="reveal">
+    <div class="section-eyebrow">हमारी सेवाएं</div>
+    <h2 class="section-title">गाँव का हर ज़रूरी काम,<br>एक जगह</h2>
+    <p class="section-desc">डिजिटल तकनीक की मदद से ग्रामीण जीवन को सरल, तेज़ और पारदर्शी बनाएं।</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon ic-green">🌾</div>
+      <h4>किसान सेवाएं</h4>
+      <p>MSP की जानकारी, मौसम अपडेट, फसल बीमा क्लेम और कृषि ऋण एक ही जगह पर।</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon ic-blue">📚</div>
+      <h4>शिक्षा पोर्टल</h4>
+      <p>छात्रवृत्ति आवेदन, स्कूल नामांकन, डिजिटल पुस्तकें और ट्यूटोरियल सभी के लिए निःशुल्क।</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon ic-sun">🏥</div>
+      <h4>स्वास्थ्य सेवाएं</h4>
+      <p>आयुष्मान भारत पंजीकरण, टेलीमेडिसिन परामर्श और PHC ढूंढें अपने नज़दीक।</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon ic-gold">🪪</div>
+      <h4>डिजिटल पहचान</h4>
+      <p>आधार लिंकिंग, राशन कार्ड अपडेट, जाति प्रमाण पत्र और सरकारी ID सेवाएं।</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon ic-green">💰</div>
+      <h4>वित्तीय समावेश</h4>
+      <p>जन धन खाता, PM किसान निधि, MGNREGS भुगतान और बचत योजनाओं की जानकारी।</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon ic-blue">📡</div>
+      <h4>ई-ग्राम सेवा केंद्र</h4>
+      <p>नज़दीकी CSC खोजें, शिकायत दर्ज करें और अपने अधिकारों के बारे में जानें।</p>
+    </div>
+  </div>
+</section>
+
+<!-- INITIATIVES -->
+<section id="initiatives" class="initiatives">
+  <div class="reveal">
+    <div class="section-eyebrow">चल रही पहल</div>
+    <h2 class="section-title">ज़मीन पर बदलाव,<br>आंकड़ों में सच</h2>
+    <p class="section-desc">हर पहल एक वायदा है — जो हम पूरा करते हैं।</p>
+  </div>
+  <div class="init-grid">
+    <div class="init-card reveal">
+      <div class="init-img bg-leaf">🌱</div>
+      <div class="init-body">
+        <h4>हरित खेती अभियान</h4>
+        <p>जैविक खेती अपनाने वाले किसानों को प्रशिक्षण, बीज और बाज़ार से सीधा जोड़ना।</p>
+        <div class="progress-bar"><div class="progress-fill" style="width:78%;background:#2D6A4F;"></div></div>
+        <div class="progress-label"><span>1,872 / 2,400 किसान</span><span>78%</span></div>
+      </div>
+    </div>
+    <div class="init-card reveal">
+      <div class="init-img bg-sky">💧</div>
+      <div class="init-body">
+        <h4>जल संरक्षण मिशन</h4>
+        <p>वर्षा जल संग्रह टैंक, चेक डैम और ड्रिप सिंचाई से जल संकट का समाधान।</p>
+        <div class="progress-bar"><div class="progress-fill" style="width:63%;background:#1B4F72;"></div></div>
+        <div class="progress-label"><span>63 / 100 गाँव</span><span>63%</span></div>
+      </div>
+    </div>
+    <div class="init-card reveal">
+      <div class="init-img bg-sun">📱</div>
+      <div class="init-body">
+        <h4>डिजिटल साक्षरता</h4>
+        <p>महिलाओं और युवाओं के लिए स्मार्टफोन उपयोग, UPI और ऑनलाइन सेवाओं की ट्रेनिंग।</p>
+        <div class="progress-bar"><div class="progress-fill" style="width:91%;background:#E8691A;"></div></div>
+        <div class="progress-label"><span>3,640 / 4,000 लोग</span><span>91%</span></div>
+      </div>
+    </div>
+    <div class="init-card reveal">
+      <div class="init-img bg-gold">🎓</div>
+      <div class="init-body">
+        <h4>छात्र प्रोत्साहन कार्यक्रम</h4>
+        <p>कक्षा 6–12 के मेधावी बच्चों को छात्रवृत्ति, मेंटरशिप और करियर मार्गदर्शन।</p>
+        <div class="progress-bar"><div class="progress-fill" style="width:55%;background:#D4A017;"></div></div>
+        <div class="progress-label"><span>220 / 400 छात्र</span><span>55%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADER -->
+<section id="leader" class="leader-section">
+  <div class="leader-visual">
+    <div class="leader-portrait">👨‍💼</div>
+  </div>
+  <div class="leader-content reveal">
+    <div class="section-eyebrow">नेतृत्व</div>
+    <h2 class="section-title">एक दृष्टि जो<br>गाँव बदले</h2>
+    <p class="section-desc">हमारे विकास अंबेसडर — जो खेतों से उठकर नीति की मेज़ तक पहुँचे। जमीनी अनुभव और डिजिटल दृष्टि का संगम।</p>
+    <div class="quote-block">
+      <p>"जब एक किसान अपने खेत में स्मार्टफोन से मौसम देखे, बीमा क्लेम करे और अपने बच्चे की स्कॉलरशिप चेक करे — तभी असली आज़ादी है।"</p>
+    </div>
+    <div class="leader-tags">
+      <span class="leader-tag">🏆 ग्राम रत्न पुरस्कार</span>
+      <span class="leader-tag">📊 7 साल का अनुभव</span>
+      <span class="leader-tag">🌍 UN Rural Champion</span>
+      <span class="leader-tag">💡 Innovation Fellow</span>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="testimonials">
+  <div class="reveal" style="text-align:center">
+    <div class="section-eyebrow">लोगों की आवाज़</div>
+    <h2 class="section-title">जो बदलाव महसूस किया, वो बोला</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">पहले फसल बीमा के लिए ज़िला दफ़्तर जाना पड़ता था। अब मोबाइल से ही क्लेम हो जाता है। सच में चमत्कार है।</p>
+      <div class="testi-author">
+        <div class="author-avatar">👩‍🌾</div>
+        <div>
+          <div class="author-name">सुमित्रा देवी</div>
+          <div class="author-place">किसान · बाड़मेर, राजस्थान</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">मेरे बेटे को इस पोर्टल के ज़रिए सरकारी छात्रवृत्ति मिली। अब वो इंजीनियरिंग पढ़ रहा है। सपना सच हुआ।</p>
+      <div class="testi-author">
+        <div class="author-avatar">👨</div>
+        <div>
+          <div class="author-name">रमेश पटेल</div>
+          <div class="author-place">अभिभावक · धौलपुर, UP</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">डिजिटल ट्रेनिंग के बाद मैंने अपना ऑनलाइन अचार का काम शुरू किया। हर महीने ₹12,000 कमाती हूँ। आत्मनिर्भर हुई।</p>
+      <div class="testi-author">
+        <div class="author-avatar">👩</div>
+        <div>
+          <div class="author-name">अनीता यादव</div>
+          <div class="author-place">उद्यमी · बुलंदशहर, UP</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER CTA -->
+<section class="register-section">
+  <h2 class="reveal">अपने गाँव को<br>डिजिटल बनाएं</h2>
+  <p class="reveal">आज ही पंजीकरण करें और अपने परिवार को सरकारी योजनाओं से जोड़ें।</p>
+  <div class="register-form reveal">
+    <input type="text" placeholder="अपना मोबाइल नंबर डालें" id="regInput">
+    <button class="btn-white" onclick="handleReg()">जुड़ें</button>
+  </div>
+  <p class="register-note reveal">✓ निःशुल्क · ✓ सुरक्षित · ✓ तुरंत एक्सेस</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">
+        <div class="sun-icon"></div>
+        <span>सूर्यपुत्र ग्राम विकास पोर्टल</span>
+      </div>
+      <p>भारत के गाँवों को डिजिटल, शिक्षित और समृद्ध बनाने का संकल्प।</p>
+    </div>
+    <div class="footer-col">
+      <h5>सेवाएं</h5>
+      <ul>
+        <li><a href="#">किसान पोर्टल</a></li>
+        <li><a href="#">शिक्षा सेवाएं</a></li>
+        <li><a href="#">स्वास्थ्य</a></li>
+        <li><a href="#">डिजिटल ID</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>पहल</h5>
+      <ul>
+        <li><a href="#">हरित खेती</a></li>
+        <li><a href="#">जल मिशन</a></li>
+        <li><a href="#">डिजिटल शिक्षा</a></li>
+        <li><a href="#">छात्रवृत्ति</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>संपर्क</h5>
+      <ul>
+        <li><a href="#">हेल्पलाइन: 1800-XXX-XXXX</a></li>
+        <li><a href="#">WhatsApp सहायता</a></li>
+        <li><a href="#">नज़दीकी केंद्र</a></li>
+        <li><a href="#">शिकायत दर्ज करें</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 सूर्यपुत्र ग्राम विकास पोर्टल</span>
+    <span>Designed with ❤️ for Rural India</span>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+
+// Counter animation
+const counters = document.querySelectorAll('[data-target]');
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseInt(el.dataset.target);
+      let current = 0;
+      const increment = target / 60;
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          el.textContent = target.toLocaleString('en-IN') + (el.dataset.target === '98' ? '%' : '+');
+          clearInterval(timer);
+        } else {
+          el.textContent = Math.floor(current).toLocaleString('en-IN');
+        }
+      }, 25);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+counters.forEach(el => counterObserver.observe(el));
+
+// Registration
+function handleReg() {
+  const val = document.getElementById('regInput').value.trim();
+  if (!val) { alert('कृपया अपना मोबाइल नंबर डालें।'); return; }
+  alert('✅ पंजीकरण सफल! आपको जल्द ही SMS मिलेगा।');
+  document.getElementById('regInput').value = '';
+}
+</script>
+</body>
+</html>
